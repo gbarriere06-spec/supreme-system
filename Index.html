@@ -1,0 +1,413 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Suprême System | AI</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: #080808;
+  color: white;
+  font-family: Arial, sans-serif;
+  height: 100vh;
+  overflow: hidden;
+}
+
+:root {
+  --red: #ff1744;
+  --dark: #101010;
+  --border: #292020;
+}
+
+.app {
+  display: flex;
+  height: 100vh;
+}
+
+/* SIDEBAR */
+
+.sidebar {
+  width: 260px;
+  background: #0d0b0c;
+  border-right: 1px solid var(--border);
+  padding: 25px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 25px;
+}
+
+.logo {
+  font-size: 21px;
+  font-weight: bold;
+  color: white;
+  text-shadow: 0 0 12px var(--red);
+}
+
+.logo span {
+  color: var(--red);
+}
+
+.new-chat {
+  padding: 13px;
+  border: 1px solid var(--red);
+  background: transparent;
+  color: white;
+  border-radius: 9px;
+  cursor: pointer;
+  transition: .3s;
+}
+
+.new-chat:hover {
+  background: var(--red);
+  box-shadow: 0 0 18px #ff174477;
+}
+
+.menu-title {
+  color: #777;
+  font-size: 12px;
+  margin-bottom: 12px;
+}
+
+.menu-item {
+  padding: 13px;
+  border-radius: 8px;
+  color: #bbb;
+  cursor: pointer;
+}
+
+.menu-item:hover,
+.menu-item.active {
+  background: #211013;
+  color: var(--red);
+}
+
+.sidebar-footer {
+  margin-top: auto;
+  color: #666;
+  font-size: 12px;
+}
+
+/* MAIN */
+
+.main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.header {
+  height: 75px;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  padding: 0 25px;
+  gap: 15px;
+}
+
+.header h2 {
+  font-size: 17px;
+}
+
+.status {
+  color: #ff526d;
+  font-size: 12px;
+  margin-left: auto;
+}
+
+.dot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  background: #ff1744;
+  border-radius: 50%;
+  box-shadow: 0 0 10px var(--red);
+}
+
+.mobile-menu {
+  display: none;
+  background: none;
+  border: none;
+  color: white;
+  font-size: 25px;
+  cursor: pointer;
+}
+
+/* CHAT */
+
+.chat {
+  flex: 1;
+  overflow-y: auto;
+  padding: 30px 8%;
+}
+
+.welcome {
+  text-align: center;
+  margin: 65px auto 40px;
+  max-width: 550px;
+}
+
+.welcome h1 {
+  font-size: 38px;
+  margin-bottom: 15px;
+  text-shadow: 0 0 20px #ff174455;
+}
+
+.welcome h1 span {
+  color: var(--red);
+}
+
+.welcome p {
+  color: #888;
+  line-height: 1.6;
+}
+
+.message {
+  margin: 18px 0;
+  padding: 15px 18px;
+  border-radius: 12px;
+  max-width: 80%;
+  line-height: 1.6;
+  white-space: pre-wrap;
+}
+
+.user {
+  background: #281116;
+  border: 1px solid #61202f;
+  margin-left: auto;
+}
+
+.bot {
+  background: #151313;
+  border: 1px solid #302020;
+  border-left: 3px solid var(--red);
+}
+
+.bot strong {
+  color: var(--red);
+}
+
+/* INPUT */
+
+.input-area {
+  padding: 18px 8% 25px;
+  border-top: 1px solid var(--border);
+}
+
+.input-box {
+  display: flex;
+  align-items: center;
+  background: #151212;
+  border: 1px solid #49202a;
+  border-radius: 13px;
+  padding: 8px;
+  transition: .3s;
+}
+
+.input-box:focus-within {
+  border-color: var(--red);
+  box-shadow: 0 0 15px #ff174422;
+}
+
+.input-box input {
+  flex: 1;
+  min-width: 0;
+  background: transparent;
+  border: none;
+  outline: none;
+  padding: 12px;
+  color: white;
+  font-size: 15px;
+}
+
+.input-box button {
+  background: var(--red);
+  border: none;
+  color: white;
+  padding: 12px 18px;
+  border-radius: 9px;
+  cursor: pointer;
+}
+
+.input-box button:hover {
+  box-shadow: 0 0 15px var(--red);
+}
+
+.disclaimer {
+  text-align: center;
+  font-size: 11px;
+  color: #666;
+  margin-top: 12px;
+}
+
+@media(max-width:700px) {
+  .sidebar {
+    position: fixed;
+    left: -270px;
+    top: 0;
+    bottom: 0;
+    z-index: 10;
+    transition: .3s;
+  }
+
+  .sidebar.open {
+    left: 0;
+  }
+
+  .mobile-menu {
+    display: block;
+  }
+
+  .chat {
+    padding: 20px 15px;
+  }
+
+  .welcome {
+    margin-top: 65px;
+  }
+
+  .welcome h1 {
+    font-size: 29px;
+  }
+
+  .input-area {
+    padding: 14px;
+  }
+
+  .message {
+    max-width: 95%;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="app">
+
+  <aside class="sidebar" id="sidebar">
+    <div class="logo">SUPRÊME <span>SYSTEM</span></div>
+
+    <button class="new-chat" onclick="newChat()">
+      + Nouvelle discussion
+    </button>
+
+    <div>
+      <p class="menu-title">MENU PRINCIPAL</p>
+      <div class="menu-item active">⌂ Accueil</div>
+      <div class="menu-item">◈ Assistant IA</div>
+      <div class="menu-item">◷ Historique</div>
+      <div class="menu-item">⚙ Paramètres</div>
+    </div>
+
+    <div class="sidebar-footer">
+      SUPRÊME SYSTEM © 2026<br>
+      Version 1.0
+    </div>
+  </aside>
+
+  <main class="main">
+
+    <header class="header">
+      <button class="mobile-menu"
+        onclick="toggleMenu()">☰</button>
+
+      <h2>Assistant intelligent</h2>
+
+      <div class="status">
+        <span class="dot"></span> Interface active
+      </div>
+    </header>
+
+    <section class="chat" id="chat">
+
+      <div class="welcome" id="welcome">
+        <h1>Bienvenue sur <span>Suprême</span></h1>
+        <p>
+          Votre espace d'intelligence artificielle.
+          Posez vos questions et découvrez une
+          nouvelle expérience numérique.
+        </p>
+      </div>
+
+    </section>
+
+    <footer class="input-area">
+      <form class="input-box" id="chatForm">
+        <input
+          id="userInput"
+          type="text"
+          placeholder="Écrivez votre message..."
+          autocomplete="off"
+          required
+        >
+        <button type="submit">➤</button>
+      </form>
+
+      <p class="disclaimer">
+        Suprême System — Votre assistant numérique
+      </p>
+    </footer>
+
+  </main>
+</div>
+
+<script>
+const chat = document.getElementById("chat");
+const form = document.getElementById("chatForm");
+const input = document.getElementById("userInput");
+
+function addMessage(text, type) {
+  const message = document.createElement("div");
+  message.className = "message " + type;
+  message.textContent = text;
+  chat.appendChild(message);
+  chat.scrollTop = chat.scrollHeight;
+}
+
+form.addEventListener("submit", function(e) {
+  e.preventDefault();
+
+  const text = input.value.trim();
+  if (!text) return;
+
+  document.getElementById("welcome")?.remove();
+
+  addMessage(text, "user");
+  input.value = "";
+
+  setTimeout(() => {
+    addMessage(
+      "Bienvenue sur Suprême System ! Ton interface fonctionne. La connexion à une véritable intelligence artificielle sera ajoutée dans une prochaine étape.",
+      "bot"
+    );
+  }, 500);
+});
+
+function newChat() {
+  chat.innerHTML = `
+    <div class="welcome" id="welcome">
+      <h1>Bienvenue sur <span>Suprême</span></h1>
+      <p>Votre espace d'intelligence artificielle.
+      Posez vos questions et découvrez une nouvelle
+      expérience numérique.</p>
+    </div>
+  `;
+}
+
+function toggleMenu() {
+  document.getElementById("sidebar")
+    .classList.toggle("open");
+}
+</script>
+
+</body>
+</html>
