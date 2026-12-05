@@ -1,0 +1,37 @@
+
+const express = require("express");
+const OpenAI = require("openai");
+const path = require("path");
+
+const app = express();
+
+app.use(express.json());
+app.use(express.static(__dirname));
+
+app.post("/api/chat", async (req, res) => {
+  try {
+    const client = new OpenAI({
+      apiKey: process.env.OPENAI_API_KEY
+    });
+
+    const response = await client.responses.create({
+      model: "gpt-4.1-mini",
+      input: req.body.message
+    });
+
+    res.json({
+      reply: response.output_text
+    });
+  } catch (error) {
+    console.error(error);
+    res.status(500).json({
+      reply: "Une erreur est survenue. Réessaie plus tard."
+    });
+  }
+});
+
+const PORT = process.env.PORT || 3000;
+
+app.listen(PORT, () => {
+  console.log("SUPREME AI est en ligne !");
+});
