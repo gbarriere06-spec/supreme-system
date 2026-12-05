@@ -5,25 +5,51 @@ const path = require("path");
 
 const app = express();
 
-app.use(express.json());
+app.use(express.json({ limit: "20kb" }));
+
 app.use(express.static(__dirname));
+
+app.get("/", (req, res) => {
+  res.sendFile(path.join(__dirname, "index.html"));
+});
+
+app.get("/health", (req, res) => {
+  res.json({ status: "ok", name: "SUPREME AI" });
+});
 
 app.post("/api/chat", async (req, res) => {
   try {
+    const message = req.body?.message;
+
+    if (typeof message !== "string" || !message.trim()) {
+      return res.status(400).json({
+        reply: "Écris un message pour commencer."
+      });
+    }
+
+    if (!process.env.OPENAI_API_KEY) {
+      return res.status(503).json({
+        reply: "L'intelligence artificielle n'est pas encore configurée."
+      });
+    }
+
     const client = new OpenAI({
       apiKey: process.env.OPENAI_API_KEY
     });
 
     const response = await client.responses.create({
       model: "gpt-4.1-mini",
-      input: req.body.message
+      instructions: "Tu es SUPRÊME AI, un assistant utile et sympathique. Réponds en français.",
+      input: message.trim()
     });
 
     res.json({
-      reply: response.output_text
+      reply: response.output_text || "Je n'ai pas pu répondre."
     });
+
   } catch (error) {
-    console.error(error);
+    console.error("Erreur API :", error.message);
+
     res.status(500).json({
       reply: "Une erreur est survenue. Réessaie plus tard."
     });
@@ -32,6 +58,7 @@ app.post("/api/chat", async (req, res) => {
 
 const PORT = process.env.PORT || 3000;
 
-app.listen(PORT, () => {
-  console.log("SUPREME AI est en ligne !");
+app.listen(PORT, "0.0.0.0", () => {
+  console.log("SUPRÊME AI est démarré !");
 });
+
