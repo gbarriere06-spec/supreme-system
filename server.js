@@ -7,16 +7,22 @@ const app = express();
 
 app.use(express.json({ limit: "20kb" }));
 
+// Affichage du site
 app.use(express.static(__dirname));
 
 app.get("/", (req, res) => {
   res.sendFile(path.join(__dirname, "index.html"));
 });
 
+// Vérification du serveur
 app.get("/health", (req, res) => {
-  res.json({ status: "ok", name: "SUPREME AI" });
+  res.json({
+    status: "ok",
+    name: "SUPREME AI"
+  });
 });
 
+// Discussion avec SUPREME AI
 app.post("/api/chat", async (req, res) => {
   try {
     const message = req.body?.message;
@@ -39,7 +45,7 @@ app.post("/api/chat", async (req, res) => {
 
     const response = await client.responses.create({
       model: "gpt-4.1-mini",
-      instructions: "Tu es SUPRÊME AI, un assistant utile et sympathique. Réponds en français.",
+      instructions: "Tu es SUPRÊME AI, un assistant utile et sympathique. Tu réponds toujours en français.",
       input: message.trim()
     });
 
@@ -56,9 +62,11 @@ app.post("/api/chat", async (req, res) => {
   }
 });
 
+// Démarrage du serveur
 const PORT = process.env.PORT || 3000;
 
 app.listen(PORT, "0.0.0.0", () => {
-  console.log("SUPRÊME AI est démarré !");
+  console.log("SUPREME AI est démarré !");
 });
+
 
